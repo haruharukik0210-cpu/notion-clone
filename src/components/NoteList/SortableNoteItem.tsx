@@ -32,7 +32,7 @@ export default function SortableNoteItem({ children, ...itemProps }: Props) {
 		<span
 			ref={setActivatorNodeRef}
 			className={`note-drag-handle ${isDragging ? "is-dragging" : ""}`}
-			style={{ left: `${(itemProps.layer ?? 0) * 12}px` }}
+			style={{ left: `${(itemProps.layer ?? 0) * 12 + 12}px` }}
 			aria-label="ドラッグして並び替え"
 			// つまみのクリックを、行の onClick（詳細へ移動）に伝えない
 			onClick={(e) => e.stopPropagation()}

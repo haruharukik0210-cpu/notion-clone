@@ -19,6 +19,10 @@
   display: flex;
   flex-direction: column;
   width: 15rem; /* 240px */
+  padding: var(--spacing-1) var(--spacing-1) var(--spacing-4);
+  border-right: 1px solid var(--color-border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-hover) transparent;
 }
 
 .sidebar-spacer {
@@ -29,9 +33,12 @@
 .sidebar-section-heading {
   margin: 0;
   padding: var(--spacing-1) var(--spacing-3);
-  font-size: var(--font-xs);
-  font-weight: var(--font-medium);
+  margin-top: var(--spacing-2);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.06em;
   color: var(--color-muted-foreground);
+  opacity: 0.8;
 }
 
 .sidebar-placeholder {
@@ -55,10 +62,26 @@
   color: var(--color-muted-foreground);
   font-weight: var(--font-medium);
   cursor: pointer;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--transition-fast) ease-out,
+    color var(--transition-fast) ease-out;
 }
 
-.sidebar-item.active {
+/* マウスが乗った行：角丸の背景を敷いて、文字を少し濃くする */
+.sidebar-item:hover {
   background-color: var(--color-sidebar-active);
+  color: var(--color-foreground);
+}
+
+.sidebar-item:hover .sidebar-item-icon {
+  color: var(--color-foreground);
+}
+
+/* 選択中：アクセントカラーの薄い背景＋文字色 */
+.sidebar-item.active {
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
 }
 
 .sidebar-item-icon {
@@ -67,6 +90,7 @@
   height: 1.125rem; /* 18px */
   margin-right: var(--spacing-2);
   color: var(--color-muted-foreground);
+  transition: color var(--transition-fast) ease-out;
 }
 
 .sidebar-item-label {
@@ -84,8 +108,13 @@
   width: 100%;
 }
 
+.user-item-trigger {
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast) ease-out;
+}
+
 .user-item-trigger:hover {
-  background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  background-color: var(--color-sidebar-active);
 }
 
 .user-item-info {
@@ -181,6 +210,15 @@
   cursor: pointer;
 }
 
+.note-item-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: background-color var(--transition-fast) ease-out;
+}
+
 .note-item-menu-button:hover {
   background-color: var(--color-hover);
 }
@@ -212,6 +250,8 @@
   background-color: transparent;
   font-weight: var(--font-bold);
   word-wrap: break-word;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   outline: none;
   color: var(--color-title);
   resize: none;
@@ -242,6 +282,7 @@
   align-items: center;
   justify-content: center;
   color: var(--color-muted-foreground);
+  border-radius: var(--radius-sm);
   cursor: grab;
   opacity: 0;
   touch-action: none; /* スマホで、つまみを触ったときに画面がスクロールしないように */
@@ -254,6 +295,10 @@
   opacity: 1;
 }
 
+.note-drag-handle:hover {
+  color: var(--color-foreground);
+}
+
 .note-drag-handle.is-dragging {
   cursor: grabbing;
 }
@@ -263,7 +308,9 @@
   position: relative;
   z-index: 1;
   background-color: var(--color-sidebar);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
-  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 0 1px var(--color-brand-soft),
+    0 6px 16px rgb(0 0 0 / 0.14);
+  border-radius: var(--radius-md);
   opacity: 0.9;
 }

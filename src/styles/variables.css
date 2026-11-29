@@ -41,6 +41,10 @@
   --color-destructive: hsl(0, 72%, 51%);
   --color-favorite: hsl(45, 93%, 47%);
 
+  /* アクセントカラー（Notion のモノクロとの差別化。選択中・フォーカス・選択範囲に使う） */
+  --color-brand: hsl(243, 75%, 59%);
+  --color-brand-soft: hsl(243, 75%, 59%, 0.1);
+
   /* ブラウザ標準のUI（スクロールバー・フォーム部品）の配色 */
   color-scheme: light;
 
@@ -125,6 +129,8 @@
   --color-hover: hsl(0, 0%, 24%);
   --color-destructive: hsl(0, 72%, 63%);
   --color-favorite: hsl(45, 93%, 58%);
+  --color-brand: hsl(243, 90%, 72%);
+  --color-brand-soft: hsl(243, 90%, 72%, 0.14);
 
   color-scheme: dark;
 }
