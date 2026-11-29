@@ -58,7 +58,7 @@ export default function NoteItem({
 		>
 			<DropdownMenu>
 				<DropdownMenuTrigger>
-					<div className="note-item-menu-button" role="button">
+					<div className="note-item-menu-button" role="button" aria-label="メニューを開く">
 						<FiMoreHorizontal className="note-item-menu-icon" size={16} />
 					</div>
 				</DropdownMenuTrigger>
@@ -81,7 +81,12 @@ export default function NoteItem({
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
-			<div className="note-item-menu-button" role="button" onClick={onCreate}>
+			<div
+				className="note-item-menu-button"
+				role="button"
+				aria-label="子ノートを作成"
+				onClick={onCreate}
+			>
 				<FiPlus className="note-item-menu-icon" size={16} />
 			</div>
 		</div>

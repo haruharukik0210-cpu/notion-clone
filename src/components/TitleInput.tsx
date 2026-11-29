@@ -21,6 +21,7 @@ export default function TitleInput({
 		<div className="title-input-container">
 			<textarea
 				className="title-input"
+				aria-label="タイトル"
 				value={value}
 				readOnly={readOnly}
 				onChange={(e) => handleInputChange(e.target.value)}
