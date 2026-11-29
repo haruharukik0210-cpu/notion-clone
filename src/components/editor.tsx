@@ -16,6 +16,8 @@ export function Editor({ initialContent, onChange, readOnly = false }: Props) {
 
 	const editor = useCreateBlockNote({
 		dictionary: ja,
+		// 読み上げソフトに「ここは本文の入力欄」と伝える名前
+		domAttributes: { editor: { "aria-label": "本文" } },
 		initialContent: initialContent ? JSON.parse(initialContent) : undefined,
 	});
 
