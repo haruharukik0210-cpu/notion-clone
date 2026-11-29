@@ -1,9 +1,7 @@
-import { atom } from "jotai";
+import { atom, useAtom } from "jotai";
 import type { Note } from "./note.entity";
-import { useAtom } from "jotai";
 import { useCallback } from "react";
-import { mergeNotes } from "./notes.utils";
-import { findChildrenIds } from "./notes.utils";
+import { findChildrenIds, mergeNotes } from "./notes.utils";
 
 const noteAtom = atom<Note[]>([]);
 

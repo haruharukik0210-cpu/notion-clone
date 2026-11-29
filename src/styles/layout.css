@@ -173,19 +173,6 @@
   color: var(--color-muted-foreground);
 }
 
-/* Note List Styles */
-.note-list-empty {
-  visibility: hidden;
-  font-size: var(--font-sm);
-  font-weight: var(--font-medium);
-  color: var(--color-muted-foreground);
-  opacity: 0.8;
-}
-
-.note-list-empty.show {
-  visibility: visible;
-}
-
 /* Note Item Styles */
 .note-item-menu-container {
   margin-left: auto;
