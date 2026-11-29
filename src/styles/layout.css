@@ -314,3 +314,102 @@
   border-radius: var(--radius-md);
   opacity: 0.9;
 }
+
+/* ───── スマホ対応 ───── */
+
+/* 上のバー（☰ ボタン）：PC では出さない */
+.mobile-header {
+  display: none;
+}
+
+/* 引き出しのうしろの暗い幕：PC では出さない */
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* サイドバーは「左から出てくる引き出し」にする。ふだんは画面の外に隠す */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: min(80vw, 17rem);
+    border-right: none;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow) ease-out;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    background-color: rgb(0 0 0 / 0.4);
+    animation: fadeIn var(--transition-base) ease-out;
+  }
+
+  .sidebar-placeholder {
+    display: none;
+  }
+
+  /* 上のバー：スクロールしても上に残す */
+  .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    padding: 0 var(--spacing-2);
+    background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem; /* 指で押しやすい大きさ（40px） */
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    color: var(--color-muted-foreground);
+    transition: background-color var(--transition-fast) ease-out;
+  }
+
+  .mobile-menu-button:active {
+    background-color: var(--color-sidebar-active);
+  }
+
+  /* 指で押しやすいように、行を少し高くする */
+  .sidebar-item {
+    min-height: 2.25rem; /* 36px */
+  }
+
+  /* タイトル：小さくして、左の余白も詰める */
+  .title-input-container {
+    padding-left: var(--spacing-6);
+    padding-right: var(--spacing-6);
+  }
+
+  .title-input {
+    font-size: var(--font-3xl);
+  }
+}
+
+/* マウスのない端末（タッチ）では「乗せたら出る」が使えないので、メニューとつまみを常に出す */
+@media (hover: none) {
+  .note-item-menu-container {
+    opacity: 1;
+  }
+
+  .note-drag-handle {
+    opacity: 0.6;
+  }
+}

@@ -81,3 +81,10 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* スマホ：画面の幅いっぱいに使う */
+@media (max-width: 767px) {
+  .home-card {
+    width: 100%;
+  }
+}

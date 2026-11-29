@@ -21,12 +21,17 @@ interface Props {
 	onSearchClick?: () => void;
 	onTrashClick?: () => void;
 	status: NotesStatus;
+	// スマホで引き出しを開いているか・閉じるとき
+	isOpen?: boolean;
+	onClose?: () => void;
 }
 
 export default function SideBar({
 	onSearchClick,
 	onTrashClick,
 	status,
+	isOpen = false,
+	onClose,
 }: Props) {
 	const noteStore = useNoteStore();
 	const currentUser = useAtomValue(currentUserAtom);
@@ -55,7 +60,7 @@ export default function SideBar({
 
 	return (
 		<>
-			<aside className="sidebar">
+			<aside id="sidebar" className={`sidebar ${isOpen ? "is-open" : ""}`}>
 				<div>
 					{currentUser?.isGuest && <GuestBanner />}
 					<div>
@@ -81,6 +86,10 @@ export default function SideBar({
 				</div>
 			</aside>
 			<div className="sidebar-placeholder"></div>
+			{/* スマホで引き出しを開いているときの、うしろの暗い幕。押すと閉じる */}
+			{isOpen && (
+				<div className="sidebar-backdrop" onClick={onClose} aria-hidden="true" />
+			)}
 		</>
 	);
 }
