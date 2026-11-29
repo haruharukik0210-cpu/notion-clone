@@ -1,0 +1,9 @@
+# 整形しないもの
+dist
+coverage
+playwright-report
+test-results
+package-lock.json
+public
+# 説明の Markdown は、表の書き方をそのまま残す
+*.md

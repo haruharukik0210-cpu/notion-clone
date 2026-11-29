@@ -30,6 +30,9 @@ jobs:
       # 4. Lint（エラーが1件でもあると失敗）
       - run: npm run lint
 
+      # 4-2. 整形のチェック（Prettier のルールどおりに整形されていないファイルがあると失敗）
+      - run: npm run format:check
+
       # 5. 型チェック＋ビルド（型エラーがあると失敗）
       - run: npm run build
 
