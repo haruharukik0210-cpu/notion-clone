@@ -25,7 +25,7 @@ export default function Home() {
 				title,
 			});
 			setTitle("");
-			noteStore.set([newNote]); 
+			noteStore.set([newNote]);
 			navigate(`/notes/${newNote.id}`);
 		} catch (error) {
 			console.error(error);

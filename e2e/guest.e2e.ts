@@ -1,10 +1,15 @@
 import { expect, test } from "@playwright/test";
 import { createMockNote, mockApi } from "./mock-api";
 
-test("「ゲストで試す」を押すと、登録なしでログインでき、ゲストのお知らせが出る", async ({ page }) => {
+test("「ゲストで試す」を押すと、登録なしでログインでき、ゲストのお知らせが出る", async ({
+	page,
+}) => {
 	// 準備：本物の API がゲストに入れるサンプルノートの代わりに、ノートを2つ持たせておく
 	await mockApi(page, {
-		notes: [createMockNote(1, "はじめに", null, 0), createMockNote(2, "買い物メモ", null, 1)],
+		notes: [
+			createMockNote(1, "はじめに", null, 0),
+			createMockNote(2, "買い物メモ", null, 1),
+		],
 	});
 
 	// 1. ログイン画面を開く（メールアドレスもパスワードも入力しない）

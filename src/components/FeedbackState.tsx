@@ -17,12 +17,20 @@ export default function FeedbackState({
 	btnVariant,
 }: Props) {
 	return (
-		<div className={`feedback-state feedback-state--${btnVariant}`} role={onRetry ? "alert" : undefined} aria-live="polite">
+		<div
+			className={`feedback-state feedback-state--${btnVariant}`}
+			role={onRetry ? "alert" : undefined}
+			aria-live="polite"
+		>
 			<p className="feedback-state-text">
 				{stateText || "ノートを読み込めませんでした"}
 			</p>
 			{onRetry && (
-				<button type="button" className="feedback-state-button" onClick={onRetry}>
+				<button
+					type="button"
+					className="feedback-state-button"
+					onClick={onRetry}
+				>
 					再読み込み
 				</button>
 			)}

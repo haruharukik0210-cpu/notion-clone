@@ -58,7 +58,10 @@ export const createMockNote = (
 
 // ニセモノの API を用意する
 // アプリが MOCK_API_URL に投げたリクエストを全部受け止めて、用意した答えを返す
-export const mockApi = async (page: Page, options: { notes?: MockNote[] } = {}) => {
+export const mockApi = async (
+	page: Page,
+	options: { notes?: MockNote[] } = {},
+) => {
 	// コピーしておく（ノートを作ったり並び替えたりしたときに、テスト側から渡したデータを書き換えないため）
 	// 並び替えで note.position を書き換えるので、配列だけでなく、ノートも1つずつコピーする
 	const notes = (options.notes ?? []).map((note) => ({ ...note }));
@@ -80,7 +83,8 @@ export const mockApi = async (page: Page, options: { notes?: MockNote[] } = {}) 
 
 		// ログイン中のユーザー：付いているトークンからユーザーを引く。知らないトークン・なしなら null（未ログイン）
 		if (method === "GET" && path === "/auth/me") {
-			const token = request.headers()["authorization"]?.replace("Bearer ", "") ?? "";
+			const token =
+				request.headers()["authorization"]?.replace("Bearer ", "") ?? "";
 			return route.fulfill({ json: usersByToken[token] ?? null });
 		}
 
@@ -94,18 +98,29 @@ export const mockApi = async (page: Page, options: { notes?: MockNote[] } = {}) 
 
 		// お気に入りの一覧
 		if (method === "GET" && path === "/notes/favorites") {
-			return route.fulfill({ json: { notes: notes.filter((note) => note.isFavorite) } });
+			return route.fulfill({
+				json: { notes: notes.filter((note) => note.isFavorite) },
+			});
 		}
 
 		// ノートを作る：本物と同じく 201 で、作ったノートを「包まずに」そのまま返す
 		if (method === "POST" && path === "/notes") {
-			const body = request.postDataJSON() as { title?: string; parentId?: number };
+			const body = request.postDataJSON() as {
+				title?: string;
+				parentId?: number;
+			};
 			const parentId = body.parentId ?? null;
 			const nextId = Math.max(0, ...notes.map((note) => note.id)) + 1;
 			// 本物と同じく、同じ親の中で一番下（今ある最大＋1。1件もなければ 0）
 			const siblings = notes.filter((note) => note.parentId === parentId);
-			const nextPosition = Math.max(-1, ...siblings.map((note) => note.position)) + 1;
-			const newNote = createMockNote(nextId, body.title ?? null, parentId, nextPosition);
+			const nextPosition =
+				Math.max(-1, ...siblings.map((note) => note.position)) + 1;
+			const newNote = createMockNote(
+				nextId,
+				body.title ?? null,
+				parentId,
+				nextPosition,
+			);
 			notes.push(newNote); // 覚えておく → このあとの GET /notes や GET /notes/:id で返せる
 			return route.fulfill({ status: 201, json: newNote });
 		}
@@ -131,7 +146,10 @@ export const mockApi = async (page: Page, options: { notes?: MockNote[] } = {}) 
 			const id = Number(noteIdMatch[1]);
 			const note = notes.find((note) => note.id === id);
 			if (!note) {
-				return route.fulfill({ status: 404, json: { message: "ノートが見つかりません" } });
+				return route.fulfill({
+					status: 404,
+					json: { message: "ノートが見つかりません" },
+				});
 			}
 			return route.fulfill({ json: note });
 		}

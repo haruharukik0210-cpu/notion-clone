@@ -15,7 +15,7 @@ export default function IconPicker({ icon, isOpen, onUpdate, onClose }: Props) {
 	return (
 		<>
 			{/* 外側：画面全体を覆う透明な層。ここをクリックしたら閉じる */}
-			{isOpen && (<div className="icon-picker-overlay" onClick={onClose} />)}
+			{isOpen && <div className="icon-picker-overlay" onClick={onClose} />}
 			{isOpen && (
 				<div className="icon-picker" role="dialog" aria-label="アイコンを選ぶ">
 					<div className="icon-picker-header">

@@ -30,7 +30,10 @@ export default function SearchModal({
 	return (
 		<CommandDialog open={isOpen} onOpenChange={onClose}>
 			<Command shouldFilter={false}>
-				<CommandInput placeholder={"キーワードで検索"} onValueChange={debounce} />
+				<CommandInput
+					placeholder={"キーワードで検索"}
+					onValueChange={debounce}
+				/>
 				<CommandList>
 					<CommandEmpty>条件に一致するノートがありません</CommandEmpty>
 					<CommandGroup>

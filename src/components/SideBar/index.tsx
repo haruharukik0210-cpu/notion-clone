@@ -75,7 +75,10 @@ export default function SideBar({
 						{status === "loading" ? (
 							<Skeleton />
 						) : status === "error" ? (
-							<FeedbackState onRetry={() => window.location.reload()} btnVariant="small" />
+							<FeedbackState
+								onRetry={() => window.location.reload()}
+								btnVariant="small"
+							/>
 						) : (
 							<NoteList />
 						)}
@@ -87,7 +90,11 @@ export default function SideBar({
 			<div className="sidebar-placeholder"></div>
 			{/* スマホで引き出しを開いているときの、うしろの暗い幕。押すと閉じる */}
 			{isOpen && (
-				<div className="sidebar-backdrop" onClick={onClose} aria-hidden="true" />
+				<div
+					className="sidebar-backdrop"
+					onClick={onClose}
+					aria-hidden="true"
+				/>
 			)}
 		</>
 	);

@@ -89,8 +89,9 @@ span.sidebar-item-icon .note-icon {
   font-size: var(--font-sm);
   cursor: pointer;
   opacity: 0;
-  transition: opacity var(--transition-fast) ease-in-out,
-              background-color var(--transition-fast) ease-in-out;
+  transition:
+    opacity var(--transition-fast) ease-in-out,
+    background-color var(--transition-fast) ease-in-out;
 }
 
 .note-icon-add-button:hover {

@@ -58,7 +58,11 @@ export default function NoteItem({
 		>
 			<DropdownMenu>
 				<DropdownMenuTrigger>
-					<div className="note-item-menu-button" role="button" aria-label="メニューを開く">
+					<div
+						className="note-item-menu-button"
+						role="button"
+						aria-label="メニューを開く"
+					>
 						<FiMoreHorizontal className="note-item-menu-icon" size={16} />
 					</div>
 				</DropdownMenuTrigger>

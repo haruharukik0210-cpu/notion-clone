@@ -23,7 +23,11 @@ export default function NoteIconHeader({ icon, readOnly, onOpen }: Props) {
 				</button>
 			) : (
 				!readOnly && (
-					<button type="button" className="note-icon-add-button" onClick={onOpen}>
+					<button
+						type="button"
+						className="note-icon-add-button"
+						onClick={onOpen}
+					>
 						<FiSmile size={16} aria-hidden="true" />
 						アイコンを追加
 					</button>

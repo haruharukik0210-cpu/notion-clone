@@ -355,7 +355,11 @@
     align-items: center;
     height: 3rem;
     padding: 0 var(--spacing-2);
-    background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--color-background) 85%,
+      transparent
+    );
     backdrop-filter: blur(8px);
   }
 

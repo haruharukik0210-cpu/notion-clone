@@ -37,7 +37,9 @@ export default function NoteList({ layer = 0, parentId }: Props) {
 	// キーボードは、つまみにフォーカスして Space → 矢印キー → Space でも並び替えられる
 	const sensors = useSensors(
 		useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-		useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+		useSensor(KeyboardSensor, {
+			coordinateGetter: sortableKeyboardCoordinates,
+		}),
 	);
 
 	const createChild = async (parentId: number) => {
@@ -134,7 +136,10 @@ export default function NoteList({ layer = 0, parentId }: Props) {
 				strategy={verticalListSortingStrategy}
 			>
 				{visibleNotes.length === 0 ? (
-					<FeedbackState stateText="ノートはまだありません" btnVariant="small" />
+					<FeedbackState
+						stateText="ノートはまだありません"
+						btnVariant="small"
+					/>
 				) : (
 					visibleNotes.map((note) => (
 						<SortableNoteItem

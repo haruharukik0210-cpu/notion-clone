@@ -21,7 +21,7 @@ export default function Signin() {
 	const handleAuthError = (error: unknown) => {
 		console.error(error);
 		alert("ログインに失敗しました。");
-	}
+	};
 
 	const signin = async () => {
 		setIsSubmitting(true);
@@ -98,7 +98,9 @@ export default function Signin() {
 							<div>
 								<button
 									onClick={signin}
-									disabled={!email || !password || isSubmitting || isGuestSubmitting}
+									disabled={
+										!email || !password || isSubmitting || isGuestSubmitting
+									}
 									className="home-button"
 									style={{ width: "100%" }}
 								>

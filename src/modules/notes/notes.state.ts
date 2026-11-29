@@ -10,8 +10,8 @@ export const useNoteStore = () => {
 	const getAll = () => notes;
 	const getOne = (id: number) => {
 		return notes.find((note) => note.id === id);
-	}
-	
+	};
+
 	const set = useCallback(
 		(newNotes: Note[]) => {
 			setNotes((oldNotes) => {
@@ -23,11 +23,15 @@ export const useNoteStore = () => {
 
 	const deleteNote = (id: number) => {
 		const childrenIds = findChildrenIds(notes, id);
-		setNotes(oldNotes => oldNotes.filter(note => !childrenIds.includes(note.id) && note.id !== id));
-	}
+		setNotes((oldNotes) =>
+			oldNotes.filter(
+				(note) => !childrenIds.includes(note.id) && note.id !== id,
+			),
+		);
+	};
 
 	const clear = () => {
 		setNotes([]);
-	}
-	return { getAll,getOne, set, delete: deleteNote, clear };
+	};
+	return { getAll, getOne, set, delete: deleteNote, clear };
 };
