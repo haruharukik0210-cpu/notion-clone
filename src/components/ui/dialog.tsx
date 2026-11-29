@@ -204,7 +204,7 @@ const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps>(
           {children}
           <button className="dialog-close" onClick={() => context.onOpenChange(false)}>
             <FiX className="dialog-close-icon" size={16} />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">閉じる</span>
           </button>
         </div>
       </>

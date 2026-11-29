@@ -27,7 +27,7 @@ const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
   return (
     <Dialog {...props}>
       <DialogContent className="command-dialog">
-        <DialogTitle className="sr-only">Command Menu</DialogTitle>
+        <DialogTitle className="sr-only">ノートを検索</DialogTitle>
         <Command>
           {children}
         </Command>
