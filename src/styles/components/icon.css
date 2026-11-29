@@ -175,3 +175,17 @@ span.sidebar-item-icon .note-icon {
 .command-item .note-icon {
   margin-right: var(--spacing-2);
 }
+
+/* スマホ：タイトルの左端（24px）にそろえる */
+@media (max-width: 767px) {
+  .note-icon-header {
+    padding-left: var(--spacing-6);
+  }
+
+  /* 絵文字の選択パネル：画面からはみ出さないように */
+  .icon-picker {
+    left: var(--spacing-4);
+    width: calc(100vw - 2rem);
+    max-width: 22rem;
+  }
+}

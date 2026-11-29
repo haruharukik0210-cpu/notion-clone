@@ -1,7 +1,8 @@
 import SideBar from "./components/SideBar";
 import SearchModal from "./components/SearchModal";
 import "./styles/layout.css";
-import { Navigate, Outlet, useNavigate } from "react-router-dom";
+import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { FiMenu } from "react-icons/fi";
 import { useAtomValue } from "jotai";
 import { currentUserAtom } from "./modules/auth/current-user.state";
 import { useEffect, useState } from "react";
@@ -23,6 +24,17 @@ export default function Layout() {
 	const [isOpen, setIsOpen] = useState(false);
 	const [notes, setNotes] = useState<Note[]>([]);
 	const navigate = useNavigate();
+
+	// スマホでサイドバー（引き出し）を開いているか
+	const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+	// ページ（URL）が変わったら、引き出しを閉じる
+	// 「前のページ」を覚えておき、描画中に比べる（React 公式の「props が変わったときに state を調整する」書き方）
+	const location = useLocation();
+	const [prevPathname, setPrevPathname] = useState(location.pathname);
+	if (location.pathname !== prevPathname) {
+		setPrevPathname(location.pathname);
+		setIsSidebarOpen(false);
+	}
 
 	useEffect(() => {
 		const fetchNotes = async () => {
@@ -113,8 +125,23 @@ export default function Layout() {
 				onSearchClick={() => setIsShowModal(true)}
 				onTrashClick={onTrashClick}
 				status={status}
+				isOpen={isSidebarOpen}
+				onClose={() => setIsSidebarOpen(false)}
 			/>
 			<main className="layout-main">
+				{/* スマホのときだけ出す上のバー（CSS で出し分け） */}
+				<header className="mobile-header">
+					<button
+						type="button"
+						className="mobile-menu-button"
+						aria-label="メニューを開く"
+						aria-expanded={isSidebarOpen}
+						aria-controls="sidebar"
+						onClick={() => setIsSidebarOpen(true)}
+					>
+						<FiMenu size={20} />
+					</button>
+				</header>
 				<Outlet />
 			</main>
 			<SearchModal
