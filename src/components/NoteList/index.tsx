@@ -5,6 +5,7 @@ import { useNoteStore } from "../../modules/notes/notes.state";
 import SortableNoteItem from "./SortableNoteItem";
 import { useNavigate } from "react-router-dom";
 import { reorderNotes } from "../../modules/notes/notes.utils";
+import FeedbackState from "../FeedbackState";
 import {
 	DndContext,
 	KeyboardSensor,
@@ -113,7 +114,7 @@ export default function NoteList({ layer = 0, parentId }: Props) {
 		try {
 			const newOrderedNotes = reorderNotes(preOrderedNotes, activeId, overId);
 			noteStore.set(newOrderedNotes);
-			await noteRepository.reorder(newOrderedNotes.map(note => note.id));
+			await noteRepository.reorder(newOrderedNotes.map((note) => note.id));
 		} catch (error) {
 			noteStore.set(preOrderedNotes);
 			console.error(error);
@@ -132,23 +133,27 @@ export default function NoteList({ layer = 0, parentId }: Props) {
 				items={visibleNotes.map((note) => note.id)}
 				strategy={verticalListSortingStrategy}
 			>
-				{visibleNotes.map((note) => (
-					<SortableNoteItem
-						key={note.id}
-						note={note}
-						onCreate={() => createChild(note.id)}
-						onExpand={() => fetchChildren(note)}
-						layer={layer}
-						expanded={expanded.get(note.id)}
-						onClick={() => moveToDetail(note.id)}
-						onDelete={() => deleteNote(note.id)}
-						onFavorite={() => favoriteNote(note.id)}
-					>
-						{expanded.get(note.id) && (
-							<NoteList layer={layer + 1} parentId={note.id} />
-						)}
-					</SortableNoteItem>
-				))}
+				{visibleNotes.length === 0 ? (
+					<FeedbackState stateText="ノートはまだありません" btnVariant="small" />
+				) : (
+					visibleNotes.map((note) => (
+						<SortableNoteItem
+							key={note.id}
+							note={note}
+							onCreate={() => createChild(note.id)}
+							onExpand={() => fetchChildren(note)}
+							layer={layer}
+							expanded={expanded.get(note.id)}
+							onClick={() => moveToDetail(note.id)}
+							onDelete={() => deleteNote(note.id)}
+							onFavorite={() => favoriteNote(note.id)}
+						>
+							{expanded.get(note.id) && (
+								<NoteList layer={layer + 1} parentId={note.id} />
+							)}
+						</SortableNoteItem>
+					))
+				)}
 			</SortableContext>
 		</DndContext>
 	);

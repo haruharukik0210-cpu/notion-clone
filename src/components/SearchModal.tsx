@@ -41,7 +41,7 @@ export default function SearchModal({
 								onSelect={() => onItemSelect(note.id)}
 							>
 								<NoteIcon icon={note.icon} />
-								<span>{note.title}</span>
+								<span>{note.title ?? "無題"}</span>
 							</CommandItem>
 						))}
 					</CommandGroup>

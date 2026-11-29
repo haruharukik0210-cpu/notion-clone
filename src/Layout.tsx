@@ -10,10 +10,11 @@ import { noteRepository } from "./modules/notes/note.repository";
 import { getNotePath } from "./modules/notes/notes.utils";
 import type { Note } from "./modules/notes/note.entity";
 import TrashModal from "./components/TrashModal";
+import type { NotesStatus } from "./components/SideBar";
 
 export default function Layout() {
 	const currentUser = useAtomValue(currentUserAtom);
-	const [isLoading, setIsLoading] = useState(true);
+	const [status, setStatus] = useState<NotesStatus>("loading");
 	const noteStore = useNoteStore();
 	// set だけを取り出す（noteStore 自体は毎回新しくなるが、set は useCallback で変わらない）
 	const { set: setNoteStore } = noteStore;
@@ -23,22 +24,17 @@ export default function Layout() {
 	const [notes, setNotes] = useState<Note[]>([]);
 	const navigate = useNavigate();
 
-	
-	
 	useEffect(() => {
 		const fetchNotes = async () => {
-			setIsLoading(true);
 			try {
 				const notes = await noteRepository.find();
 				const favoriteNotes = await noteRepository.findFavorites();
 				setNoteStore(notes);
 				setNoteStore(favoriteNotes);
+				setStatus("success");
 			} catch (error) {
 				console.error(error);
-				alert("ノートの読み込みに失敗しました。");
-			} finally {
-				// 成功しても失敗しても、読み込み中の表示は終わらせる
-				setIsLoading(false);
+				setStatus("error");
 			}
 		};
 		fetchNotes();
@@ -113,12 +109,11 @@ export default function Layout() {
 
 	return (
 		<div className="layout-container">
-			{!isLoading && (
-				<SideBar
-					onSearchClick={() => setIsShowModal(true)}
-					onTrashClick={onTrashClick}
-				/>
-			)}
+			<SideBar
+				onSearchClick={() => setIsShowModal(true)}
+				onTrashClick={onTrashClick}
+				status={status}
+			/>
 			<main className="layout-main">
 				<Outlet />
 			</main>

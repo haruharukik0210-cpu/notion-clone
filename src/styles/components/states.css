@@ -1,0 +1,167 @@
+/* 読み込み中・空・エラーの表示（LoadingState / Skeleton / FeedbackState） */
+
+/* ───── LoadingState：くるくる ───── */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+/* 最初の 1 秒は出さない（すぐ読み込めたときに、ちらつかないように） */
+.loading-state-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-muted-foreground);
+  border-radius: 50%;
+  opacity: 0;
+  animation:
+    loadingSpin 0.8s linear infinite,
+    fadeIn var(--transition-slow) ease-out 1s forwards;
+}
+
+@keyframes loadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ───── Skeleton：グレーの棒 ───── */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 行の高さ・余白は、本物のノートの行（.sidebar-item）にそろえる → 読み込み後に跳ねない */
+.skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  min-height: 1.6875rem; /* 27px */
+  padding: var(--spacing-1) var(--spacing-3);
+}
+
+.skeleton-icon,
+.skeleton-bar {
+  display: block;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-hover);
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.skeleton-bar {
+  height: 0.625rem;
+}
+
+.skeleton-bar--long {
+  width: 70%;
+}
+
+.skeleton-bar--medium {
+  width: 50%;
+}
+
+.skeleton-bar--short {
+  width: 35%;
+}
+
+/* ゆっくり明るく・暗くを繰り返す（「読み込んでいる」と伝わる） */
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ───── FeedbackState：文言＋ボタン ───── */
+.feedback-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-muted-foreground);
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.feedback-state-text {
+  margin: 0;
+}
+
+.feedback-state-button {
+  cursor: pointer;
+  font-weight: var(--font-medium);
+}
+
+.feedback-state-button:focus-visible {
+  outline: 2px solid var(--color-slate-500);
+  outline-offset: 2px;
+}
+
+/* large：ノートの詳細の中央。大きめの文言＋ボタン */
+.feedback-state--large {
+  justify-content: center;
+  gap: var(--spacing-4);
+  min-height: 50vh;
+  padding: var(--spacing-6);
+  text-align: center;
+}
+
+.feedback-state--large .feedback-state-text {
+  font-size: var(--font-lg);
+}
+
+.feedback-state--large .feedback-state-button {
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  color: var(--color-foreground);
+  font-size: var(--font-sm);
+  transition: background-color var(--transition-base) ease-in-out;
+}
+
+.feedback-state--large .feedback-state-button:hover {
+  background-color: var(--color-muted);
+}
+
+/* small：サイドバーの中。小さな文言＋下線つきの文字（ボタンより控えめ） */
+.feedback-state--small {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-xs);
+  opacity: 0.8;
+}
+
+.feedback-state--small .feedback-state-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-foreground);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 動きを減らす設定の人には、回転・点滅を止める */
+@media (prefers-reduced-motion: reduce) {
+  .loading-state-spinner {
+    animation: fadeIn var(--transition-slow) ease-out 1s forwards;
+  }
+
+  .skeleton-icon,
+  .skeleton-bar {
+    animation: none;
+  }
+}
