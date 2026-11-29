@@ -12,13 +12,22 @@ import { useAtomValue } from "jotai";
 import { currentUserAtom } from "../../modules/auth/current-user.state";
 import ThemeToggle from "./ThemeToggle";
 import FavoriteList from "../FavoriteList";
+import Skeleton from "../Skeleton";
+import FeedbackState from "../FeedbackState";
+
+export type NotesStatus = "loading" | "success" | "error";
 
 interface Props {
 	onSearchClick?: () => void;
 	onTrashClick?: () => void;
+	status: NotesStatus;
 }
 
-export default function SideBar({ onSearchClick, onTrashClick }: Props) {
+export default function SideBar({
+	onSearchClick,
+	onTrashClick,
+	status,
+}: Props) {
 	const noteStore = useNoteStore();
 	const currentUser = useAtomValue(currentUserAtom);
 	const favoriteNotes = noteStore.getAll().filter((note) => note.isFavorite);
@@ -59,7 +68,13 @@ export default function SideBar({ onSearchClick, onTrashClick }: Props) {
 							<FavoriteList notes={favoriteNotes} onItemSelect={moveToDetail} />
 						)}
 						<p className="sidebar-section-heading">プライベート</p>
-						<NoteList />
+						{status === "loading" ? (
+							<Skeleton />
+						) : status === "error" ? (
+							<FeedbackState onRetry={() => window.location.reload()} btnVariant="small" />
+						) : (
+							<NoteList />
+						)}
 						<Item label="ノートを作成" icon={FiPlus} onClick={createNote} />
 						<Item label="ゴミ箱" icon={FiTrash2} onClick={onTrashClick} />
 					</div>

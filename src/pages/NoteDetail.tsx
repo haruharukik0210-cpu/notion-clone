@@ -10,11 +10,13 @@ import ArchivedBanner from "../components/ArchivedBanner";
 import FavoriteButton from "../components/FavoriteButton";
 import NoteIconHeader from "../components/NoteIconHeader";
 import IconPicker from "../components/IconPicker";
+import LoadingState from "../components/LoadingState";
+import FeedbackState from "../components/FeedbackState";
 
 export default function NoteDetail() {
 	const params = useParams();
 	const id = parseInt(params.id!);
-	const [isLoading, setIsLoading] = useState(false);
+	const [isLoading, setIsLoading] = useState(true);
 	const [isOpen, setIsOpen] = useState(false);
 	const noteStore = useNoteStore();
 	// set だけを取り出す（noteStore 自体は毎回新しくなるが、set は useCallback で変わらない）
@@ -22,7 +24,6 @@ export default function NoteDetail() {
 	const note = noteStore.getOne(id);
 	const navigate = useNavigate();
 
-	
 	useEffect(() => {
 		const fetchOne = async () => {
 			setIsLoading(true);
@@ -84,9 +85,10 @@ export default function NoteDetail() {
 			noteStore.set([updatedNote]);
 		} catch (error) {
 			console.error(error);
-			alert(!isFavorite
-				? "ノートのお気に入り登録に失敗しました。"
-				: "ノートのお気に入り解除に失敗しました。"
+			alert(
+				!isFavorite
+					? "ノートのお気に入り登録に失敗しました。"
+					: "ノートのお気に入り解除に失敗しました。",
 			);
 		}
 	};
@@ -100,14 +102,16 @@ export default function NoteDetail() {
 			console.error(error);
 			alert("ノートのアイコン更新に失敗しました。");
 		}
-	}
+	};
 
 	const debounced = useDebouncedCallback(updateNote, 500);
 
-	if (isLoading) return <div />;
-	if (!note) return <div>note is not existed</div>;
+	if (isLoading) return <LoadingState />;
+	if (!note)
+		return (
+			<FeedbackState onRetry={() => window.location.reload()} btnVariant="large" />
+		);
 
-	
 	return (
 		<>
 			{note.isArchived && (
@@ -122,13 +126,25 @@ export default function NoteDetail() {
 					<div className="note-detail-header">
 						<div className="note-detail-actions">
 							{!note.isArchived && (
-								<FavoriteButton isFavorite={note.isFavorite} onToggle={() => toggleFavorite(note.id, note.isFavorite)} />
+								<FavoriteButton
+									isFavorite={note.isFavorite}
+									onToggle={() => toggleFavorite(note.id, note.isFavorite)}
+								/>
 							)}
 						</div>
 						{/* アイコンのエリア：NoteIconHeader と IconPicker を並べて置く（IconPicker はアイコンの下に開く） */}
 						<div className="note-icon-area">
-							<NoteIconHeader icon={note.icon} readOnly={note.isArchived} onOpen={() => setIsOpen(true)} />
-							<IconPicker icon={note.icon} isOpen={isOpen} onUpdate={(emojiData) => updateIcon(note.id, emojiData.emoji)} onClose={() => setIsOpen(false)} />
+							<NoteIconHeader
+								icon={note.icon}
+								readOnly={note.isArchived}
+								onOpen={() => setIsOpen(true)}
+							/>
+							<IconPicker
+								icon={note.icon}
+								isOpen={isOpen}
+								onUpdate={(emojiData) => updateIcon(note.id, emojiData.emoji)}
+								onClose={() => setIsOpen(false)}
+							/>
 						</div>
 						<TitleInput
 							initialData={note}
