@@ -25,9 +25,8 @@ export default function Home() {
 				title,
 			});
 			setTitle("");
-			noteStore.set([newNote]); 
+			noteStore.set([newNote]);
 			navigate(`/notes/${newNote.id}`);
-			console.log("新しいノートが作成されました:", newNote);
 		} catch (error) {
 			console.error(error);
 			alert("ノートの作成に失敗しました。");

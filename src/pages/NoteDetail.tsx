@@ -109,7 +109,10 @@ export default function NoteDetail() {
 	if (isLoading) return <LoadingState />;
 	if (!note)
 		return (
-			<FeedbackState onRetry={() => window.location.reload()} btnVariant="large" />
+			<FeedbackState
+				onRetry={() => window.location.reload()}
+				btnVariant="large"
+			/>
 		);
 
 	return (

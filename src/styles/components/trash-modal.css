@@ -88,8 +88,9 @@
   border: none;
   color: var(--color-muted-foreground);
   cursor: pointer;
-  transition: background-color var(--transition-fast) ease-in-out,
-              color var(--transition-fast) ease-in-out;
+  transition:
+    background-color var(--transition-fast) ease-in-out,
+    color var(--transition-fast) ease-in-out;
 }
 
 .trash-modal-action:hover {

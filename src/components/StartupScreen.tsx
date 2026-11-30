@@ -1,6 +1,5 @@
 import { FiAlertCircle } from "react-icons/fi";
 
-
 // アプリを開いた直後の待ち画面（見た目だけを担当。どの状態かは親の App.tsx が決める）
 // - waiting：返事を待っている。まだ何も言わない（すぐ返事が来たときに、文言がちらつかないように）
 // - slow：しばらく返事がない。サーバーを起こしていることと、待つ時間の目安を伝える
@@ -24,7 +23,11 @@ export default function StartupScreen({ status, onRetry }: Props) {
 					<br />
 					インターネットの接続も確認してください。
 				</p>
-				<button type="button" onClick={onRetry} className="startup-retry-button">
+				<button
+					type="button"
+					onClick={onRetry}
+					className="startup-retry-button"
+				>
 					もう一度試す
 				</button>
 			</div>

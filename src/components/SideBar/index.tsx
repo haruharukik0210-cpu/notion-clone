@@ -5,10 +5,9 @@ import { FiPlus, FiSearch, FiTrash2 } from "react-icons/fi";
 import { useNoteStore } from "../../modules/notes/notes.state";
 import { noteRepository } from "../../modules/notes/note.repository";
 import { useNavigate } from "react-router-dom";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { themeAtom } from "../../modules/theme/theme.state";
 import GuestBanner from "../GuestBanner";
-import { useAtomValue } from "jotai";
 import { currentUserAtom } from "../../modules/auth/current-user.state";
 import ThemeToggle from "./ThemeToggle";
 import FavoriteList from "../FavoriteList";
@@ -76,7 +75,10 @@ export default function SideBar({
 						{status === "loading" ? (
 							<Skeleton />
 						) : status === "error" ? (
-							<FeedbackState onRetry={() => window.location.reload()} btnVariant="small" />
+							<FeedbackState
+								onRetry={() => window.location.reload()}
+								btnVariant="small"
+							/>
 						) : (
 							<NoteList />
 						)}
@@ -88,7 +90,11 @@ export default function SideBar({
 			<div className="sidebar-placeholder"></div>
 			{/* スマホで引き出しを開いているときの、うしろの暗い幕。押すと閉じる */}
 			{isOpen && (
-				<div className="sidebar-backdrop" onClick={onClose} aria-hidden="true" />
+				<div
+					className="sidebar-backdrop"
+					onClick={onClose}
+					aria-hidden="true"
+				/>
 			)}
 		</>
 	);

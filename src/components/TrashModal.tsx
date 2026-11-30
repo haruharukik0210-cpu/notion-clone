@@ -53,8 +53,12 @@ export default function TrashModal({
 									>
 										<NoteIcon icon={note.icon} />
 										<span className="trash-modal-item-text">
-											<span className="trash-modal-item-name">{note.title || "無題"}</span>
-											{path && <span className="trash-modal-item-path">{path}</span>}
+											<span className="trash-modal-item-name">
+												{note.title || "無題"}
+											</span>
+											{path && (
+												<span className="trash-modal-item-path">{path}</span>
+											)}
 										</span>
 									</button>
 									<div className="trash-modal-item-actions">

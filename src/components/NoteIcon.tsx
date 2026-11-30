@@ -5,7 +5,7 @@ type Props = {
 };
 // アイコン表示（デザインだけ）
 // 絵文字があれば絵文字、なければ 📄（FiFile）を出す。大きさは置かれた場所の CSS で変える
-export default function NoteIcon({icon}: Props) {
+export default function NoteIcon({ icon }: Props) {
 	return (
 		<span className="note-icon">
 			{icon ? (

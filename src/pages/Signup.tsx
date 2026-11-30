@@ -15,7 +15,11 @@ export default function Signup() {
 	const signup = async () => {
 		setIsSubmitting(true);
 		try {
-			const { user, token } = await authRepository.signup(name, email, password);
+			const { user, token } = await authRepository.signup(
+				name,
+				email,
+				password,
+			);
 			setCurrentUser(user);
 			localStorage.setItem("token", token); //トークンをローカルストレージに保存することで、ページをリロードしてもログイン状態を維持できる
 		} catch (error) {
