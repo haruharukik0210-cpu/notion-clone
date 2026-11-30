@@ -6,11 +6,11 @@ Notion のように、ページ（ノート）を階層で整理して書ける�
 講座でベースを作ったあと、**機能の追加・本番運用・テストと CI** を自分で進めています。
 
 - **デモ**：https://notion-clone-one-delta.vercel.app
-- **お試しアカウント**：準備中（ログイン画面の「ゲストで試す」から、登録なしで触れるようにする予定）
+- **お試し**：ログイン画面の「**ゲストで試す**」から、登録なしで触れます（ゲストのデータは 24 時間で消えます）
 - **API のリポジトリ**：[notion-clone-api-postgres](https://github.com/haruharukik0210-cpu/notion-clone-api-postgres)
 
 > [!NOTE]
-> API は Render の無料プランで動いています。しばらくアクセスがないとサーバーが休止するため、**最初の表示に 30〜60 秒ほどかかる**ことがあります。
+> API は Render の無料プランで動いています。しばらくアクセスがないとサーバーが休止するため、**最初の表示に 30〜60 秒ほどかかる**ことがあります。その間は「サーバーを起動しています」という画面が出ます。
 
 <!-- TODO：ドラッグで並び替える様子の GIF を docs/images/demo.gif に置いて、下の行のコメントを外す -->
 <!-- ![デモ](docs/images/demo.gif) -->
@@ -24,6 +24,8 @@ Notion のように、ページ（ノート）を階層で整理して書ける�
 | ドラッグ＆ドロップでの並び替え（楽観的更新） | [`NoteList/index.tsx`](src/components/NoteList/index.tsx)・[`notes.utils.ts`](src/modules/notes/notes.utils.ts) の `reorderNotes` |
 | ロジックを純粋な関数に分けて、テストしている | [`notes.utils.test.ts`](src/modules/notes/notes.utils.test.ts) |
 | E2E テスト（API はモック） | [`e2e/`](e2e/) |
+| 計測 → 原因の特定 → コード分割で、Lighthouse の数値を改善 | [`App.tsx`](src/App.tsx) の `React.lazy`・[lighthouse-guide.md](docs/lighthouse-guide.md) |
+| 読み込み中・空・エラーを 1 つのユニオン型で管理 | [`Layout.tsx`](src/Layout.tsx) の `NotesStatus`・[`FeedbackState.tsx`](src/components/FeedbackState.tsx) |
 | PR ごとの自動チェックと、master の保護 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | 機能ごとの設計メモ（何を考えて、どう決めたか） | [`docs/`](docs/) |
 
@@ -51,8 +53,14 @@ Notion のように、ページ（ノート）を階層で整理して書ける�
 | お気に入り | サイドバーの上にお気に入りだけを表示 | [favorite-guide.md](docs/favorite-guide.md) |
 | 絵文字アイコン | ノートごとに絵文字を設定（DB に列を追加） | [icon-guide.md](docs/icon-guide.md) |
 | **ドラッグ＆ドロップ** | サイドバーのノートを、同じ階層の中で並び替える。並び順は DB に保存し、再読み込みしても残る | [dnd-guide.md](docs/dnd-guide.md) |
-| テスト・CI | Vitest・Playwright・GitHub Actions。master は PR とチェック必須 | [testing-ci-guide.md](docs/testing-ci-guide.md)・[e2e-guide.md](docs/e2e-guide.md) |
-| 本番運用 | Vercel（フロント）・Render（API）・Neon（DB）にデプロイ。DB の引っ越しも実施 | [db-migration-guide.md](docs/db-migration-guide.md) |
+| ゲストログイン | 採用担当の方が、登録なしでボタン 1 つで触れる。サンプルのノート入り | [guest-guide.md](docs/guest-guide.md) |
+| サーバー起動待ちの表示 | 休止中の API が起きるまで、真っ白にせず「起動しています」と表示。3 秒たつと「もう少しかかります」に変わる | [server-wakeup-guide.md](docs/server-wakeup-guide.md) |
+| ログイン切れの処理 | API が 401 を返したら、ログイン画面に戻す（API 側も 500 → 401 に修正） | [auth-error-guide.md](docs/auth-error-guide.md) |
+| 読み込み中・空・エラーの表示 | サイドバーはスケルトン、詳細はくるくる（1 秒後に表示してちらつきを防ぐ）。404 と 500 は同じ表示にして、ノートの有無を推測されないようにした | [states-guide.md](docs/states-guide.md) |
+| スマホ対応 | 767px 以下ではサイドバーを引き出しにし、☰ で開く。ページが変わると閉じる | [mobile-guide.md](docs/mobile-guide.md) |
+| パフォーマンス改善 | Lighthouse で計測し、コード分割・robots.txt・aria-label で改善（下の「パフォーマンス改善」を参照） | [lighthouse-guide.md](docs/lighthouse-guide.md) |
+| テスト・CI | Vitest・Playwright・Prettier・GitHub Actions。master は PR とチェック必須 | [testing-ci-guide.md](docs/testing-ci-guide.md)・[e2e-guide.md](docs/e2e-guide.md) |
+| 本番運用 | Vercel（フロント）・Render（API）・Neon（DB）にデプロイ。無料の DB の期限切れに備えて、Render の PostgreSQL から Neon へデータを移行 | [db-migration-guide.md](docs/db-migration-guide.md) |
 
 ---
 
@@ -131,13 +139,35 @@ erDiagram
 
 ---
 
+## パフォーマンス改善（Lighthouse・モバイル）
+
+**計測 → 原因の特定 → 改善 → もう一度計測**の順で進めました。
+
+| ページ | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | --- | --- | --- | --- | --- |
+| ログイン（改善前） | 76 | 100 | 100 | 91 | 4.5 秒 |
+| **ログイン（改善後）** | **97** | **100** | **100** | **100** | **2.4 秒** |
+| ノート詳細（改善前） | 76 | 86 | 100 | 91 | 4.4 秒 |
+| **ノート詳細（改善後）** | 73 | **100** | **100** | **100** | — |
+
+| Lighthouse の指摘 | 原因 | 対策 |
+| --- | --- | --- |
+| 使用していない JS が 70%・CSS が 98% | ログイン画面でも、エディタ（BlockNote）や絵文字のパネルを読み込んでいた | ノート詳細を `React.lazy` で分割。最初に読む JS を 1,726 kB → 453 kB（gzip 513 → 145 kB）に削減 |
+| robots.txt が無効 | `/robots.txt` でアプリの HTML が返っていた | `public/robots.txt` を追加 |
+| 名前のないボタン・入力欄 | アイコンだけのボタン、タイトル・本文の入力欄 | `aria-label` を追加 |
+
+**トレードオフ**：ノート詳細はエディタがどうしても必要なので、分割しても読む量の合計は変わらず、Performance はほぼ同じ（76 → 73）です。いちばん多くの人が最初に見るログイン画面を優先しました。`Suspense` はノート詳細だけを囲み、読み込み中もサイドバーが消えないようにしています。
+
+---
+
 ## 品質を守る仕組み
 
 | 仕組み | 内容 |
 | --- | --- |
-| ユニットテスト（Vitest） | ノートの結合・子孫の検索・パンくず・並び替え。**19 件** |
-| E2E テスト（Playwright） | ログイン → サイドバー表示、ノート作成 → 詳細へ移動。API は `page.route` でモックし、本物の API と同じ形で返す |
-| CI（GitHub Actions） | PR ごとに Lint・型チェック・ビルド・ユニットテスト・E2E |
+| ユニットテスト（Vitest） | ノートの結合・子孫の検索・パンくず・並び替え。**20 件** |
+| E2E テスト（Playwright） | ログイン、ゲストログイン、ノートの作成、ドラッグでの並び替え（画面の順番と API に送る順番）。**4 件**。API は `page.route` でモックし、本物の API と同じ形で返す |
+| 整形（Prettier） | インデントや引用符を自動でそろえる |
+| CI（GitHub Actions） | PR ごとに Lint・整形のチェック・型チェック・ビルド・ユニットテスト・E2E |
 | master の保護 | PR を通さないと入れない。CI が通らないとマージできない |
 
 ---
@@ -150,7 +180,7 @@ erDiagram
 | 状態管理 | Jotai |
 | ドラッグ＆ドロップ | dnd-kit（core + sortable） |
 | エディタ | BlockNote |
-| テスト | Vitest / Playwright |
+| テスト・品質 | Vitest / Playwright / ESLint / Prettier / Lighthouse |
 | バックエンド | Express / TypeORM / PostgreSQL（[別リポジトリ](https://github.com/haruharukik0210-cpu/notion-clone-api-postgres)） |
 | インフラ | Vercel / Render / Neon / GitHub Actions |
 
@@ -164,11 +194,11 @@ AI（Claude）を使って開発しています。**フロントエンドのロ�
 | --- | --- |
 | **フロントエンドのロジック**（state、API 呼び出し、並び替え、楽観的更新、テスト） | **自分で書く**。AI はヒントとレビューだけ。詰まったときは答えを見て、理由を説明できるようにしてから進める |
 | 動きの仕様 | 本家の Notion を触って観察し、「操作 → 期待する結果」の表（シナリオ表）を自分で作ってから実装 |
-| 見た目（CSS・UI 部品） | AI が実装 |
+| 見た目（CSS・UI 部品・スマホ対応） | AI が実装。スマホ対応の開閉の state などのロジックは、解説（[mobile-guide.md](docs/mobile-guide.md)）を読んで理解した |
 | バックエンド・CI の設定・DB のマイグレーション | AI が実装し、解説を受けて理解したうえで、自分でレビュー・動作確認・マージ |
 | 手順書（`docs/`） | AI が下書きし、実装しながら自分の理解に合わせて更新 |
 
-コミット・PR・マージ・本番の設定は、すべて自分で行っています。
+コミットの分け方とメッセージは自分で確認・判断し、コミット・プッシュ・PR の作成の操作は AI に任せることもあります。**マージと本番の設定は、すべて自分で行っています**。
 
 ---
 
@@ -187,5 +217,18 @@ npm run dev
 | `npm run dev` | 開発サーバー |
 | `npm run build` | 型チェック＋ビルド |
 | `npm run lint` | ESLint |
+| `npm run format` | Prettier で整形（`format:check` は確認だけ） |
 | `npm test` | ユニットテスト（Vitest） |
 | `npm run test:e2e` | E2E テスト（Playwright） |
+
+---
+
+## 今後の改善
+
+効果と作業量を比べて、今回は見送ったものです。
+
+| 内容 | 見送った理由 |
+| --- | --- |
+| 絵文字のパネルも `React.lazy` で分割する | ノート詳細の読み込みを約 24% 減らせる見込み。ただ、まずはいちばん多くの人が最初に見るログイン画面の改善を優先した |
+| エラーの通知を `alert()` からトースト（画面の隅の通知）にする | 17 か所にあり、通知の部品を新しく作る機能追加になる。今回は、読み込みの状態の表示を先に整えた |
+| ノートの行の作りを見直す（アクセシビリティの指摘 `nested-interactive`） | 行全体がボタンで、ドラッグや展開の動きとつながっている。影響が大きいので、テストを足してから取りかかる |
